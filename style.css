@@ -1,0 +1,196 @@
+/* Premium Modern Design Token System */
+:root {
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-color: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+  background: var(--bg-gradient); 
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.6;
+  position: relative;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 650px;
+  z-index: 2;
+}
+
+/* Side Floating Social Container Fixed to the Right Wall */
+.sidebar-socials {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 10;
+}
+
+.social-icon-link {
+  display: block;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.05);
+  animation: heartbeat 2s infinite ease-in-out;
+}
+
+.social-icon-link:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.social-icon-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Heartbeat Keyframe Logic */
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.15); }
+  70% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+/* Core Interactive Application Layout */
+main { 
+  background: var(--card-bg);
+  padding: 40px; 
+  border-radius: 20px; 
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.03);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  margin-bottom: 40px;
+}
+
+header { text-align: center; margin-bottom: 30px; }
+header h1 { font-size: 2rem; font-weight: 800; color: #1e3a8a; letter-spacing: -0.5px; margin-bottom: 8px; }
+header p { color: var(--text-muted); font-size: 0.95rem; }
+
+.input-group { margin-bottom: 25px; }
+label { font-weight: 700; display: block; margin-bottom: 10px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-color); }
+
+input { 
+  width: 100%; 
+  padding: 16px; 
+  font-size: 20px; 
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--text-main);
+  transition: all 0.2s ease-in-out;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+input:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
+
+.output-section { margin-top: 30px; }
+.output-label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+.output-box {
+  background: #f1f5f9;
+  padding: 24px;
+  border-radius: 12px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  border: 1px dashed var(--border-color);
+  position: relative;
+}
+#output { 
+  font-weight: 600; 
+  font-size: 1.15rem;
+  color: #1e293b; 
+  text-transform: capitalize;
+  word-break: break-word;
+}
+
+/* Clean Ad Space Preview Styling */
+.ad-container {
+  width: 100%;
+  margin-bottom: 40px;
+  text-align: center;
+}
+.ad-label {
+  font-size: 10px;
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.ad-preview-box {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+.ad-mock-image {
+  width: 80px;
+  height: 60px;
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.ad-mock-text {
+  flex-grow: 1;
+}
+.ad-mock-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-bottom: 2px;
+}
+.ad-mock-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Functional Informational Content For SEO Stacking */
+.seo-content {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.seo-content h2 { font-size: 1.25rem; color: #1e3a8a; margin-bottom: 12px; margin-top: 24px; }
+.seo-content h2:first-of-type { margin-top: 0; }
+.seo-content p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+.seo-content ul { margin-left: 20px; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+.seo-content li { margin-bottom: 6px; }
+
+/* Responsive adjustments to drop floating items gracefully on mobile */
+@media (max-width: 768px) {
+  .sidebar-socials { display: none; }
+  body { padding: 30px 15px; }
+  main { padding: 25px; }
+  .ad-preview-box { flex-direction: column; text-align: center; }
+  .ad-mock-image { width: 100%; height: 100px; }
+}
